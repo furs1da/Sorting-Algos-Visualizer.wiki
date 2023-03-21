@@ -1,33 +1,32 @@
-Version control is essential for managing code changes and ensuring that multiple developers can work on a project simultaneously. In the Sorting Algorithms Visualizer project, we will use Git for version control and demonstrate how to manage code for test and production environments.
+### Article: Version Control for Test and Production Environments in the Sorting Algorithms Visualizer Project
 
-Branching Strategy
-To separate code changes for test and production environments, we will use a branching strategy. Our main branch will be main, which contains stable and production-ready code. Developers should not commit directly to the main branch.
+Version control is essential for managing code changes and ensuring that multiple developers can work on a project simultaneously. In the Sorting Algorithms Visualizer project, we use Git as our version control system to manage these changes and maintain separate environments for testing and production.
 
-For new features, enhancements, or bug fixes specific to the Sorting Algorithms Visualizer project, developers should create a new branch from main. The branch name should follow the pattern feature/<feature-name> or bugfix/<bugfix-name>.
+#### Branching Strategy
 
-For example, if a developer is working on adding a new sorting algorithm to the visualizer, the branch name could be feature/radix-sort.
+To manage code in different environments, we follow a simple branching strategy:
 
-Developers can push their code changes to these feature or bugfix branches and create a pull request (PR) when the code is ready for review. The PR should be reviewed and approved by at least one other developer before merging it into the main branch.
+- `main`: The primary branch for the project, representing the stable production code.
+- `development`: A branch for ongoing development, where new features and bug fixes are introduced.
 
-Test Environment
-To set up a test environment, we will create a separate branch named test. Developers should merge their feature or bugfix branches into the test branch for testing and validation before merging to the main branch.
+Developers should create separate feature branches based on the `development` branch to work on new features or bug fixes. Once the work is complete, a pull request should be created to merge the changes back into the `development` branch.
 
-This test environment is crucial for the Sorting Algorithms Visualizer project, as it allows us to ensure that new algorithms, UI enhancements, or bug fixes do not negatively impact the project's functionality or performance.
+#### Workflow
 
-Production Environment
-Once the code has been tested and validated in the test environment, it can be merged into the main branch. The main branch represents the production-ready code for the Sorting Algorithms Visualizer project and should only contain stable, well-tested changes.
+1. Clone the repository to your local machine.
+2. Create a new feature branch from the `development` branch.
+3. Implement the changes, committing them to the feature branch.
+4. Push the feature branch to the remote repository.
+5. Create a pull request from the feature branch to the `development` branch.
+6. Once the pull request is approved and merged, the changes will be integrated into the `development` branch.
 
-When deploying the Sorting Algorithms Visualizer, the production environment will be built from the main branch, ensuring that users always experience the most stable and reliable version of the project.
+#### Deploying to Test and Production Environments
 
-Best Practices for the Sorting Algorithms Visualizer Project
-To maintain a high-quality codebase for the Sorting Algorithms Visualizer project, developers should adhere to the following best practices:
+The test environment is automatically set up when running the project locally. To deploy the application to the production environment, follow these steps:
 
-Write clear and descriptive commit messages: A good commit message helps other developers understand the purpose of your changes. Make sure your commit messages provide context and describe the changes made in that commit.
+1. Ensure that the `development` branch is up to date with the latest changes.
+2. Merge the `development` branch into the `main` branch.
+3. Run `npm run build` to create a production build of the application.
+4. Deploy the application to your desired platform (e.g., GitHub Pages, Netlify, etc.). Follow the platform's documentation for specific deployment steps.
 
-Keep commits small and focused: Each commit should represent a single change or a group of related changes. This makes it easier to review and understand the history of the project.
-
-Document your code: Make sure to add comments to your code to explain complex logic or algorithms. This will help other developers understand and maintain the codebase.
-
-Follow the project's coding style: Consistency is essential in a collaborative project. Make sure to follow the established coding style and conventions for the Sorting Algorithms Visualizer project.
-
-By following these best practices and the outlined branching strategy, the Sorting Algorithms Visualizer project will maintain a clean, stable, and easy-to-navigate codebase that facilitates collaboration and ensures a high-quality user experience.
+By following this workflow and branching strategy, we can maintain a clear separation between test and production environments while ensuring that code changes are efficiently managed and integrated.
